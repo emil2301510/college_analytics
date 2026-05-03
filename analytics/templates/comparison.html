@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+{% block page_title %}Сравнение с конкурентами{% endblock %}
+
+{% block content %}
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card p-4 h-100">
+            <div class="section-title"><i class="fa-brands fa-instagram text-danger me-2"></i>Подписчики Instagram</div>
+            <div class="chart-container" style="height:300px;">
+                <canvas id="followersChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-4 h-100">
+            <div class="section-title"><i class="fa-solid fa-map-location-dot text-info me-2"></i>Рейтинг 2GIS</div>
+            <div class="chart-container" style="height:300px;">
+                <canvas id="ratingChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card p-4 h-100">
+            <div class="section-title">Средние лайки на пост</div>
+            <div class="chart-container" style="height:260px;">
+                <canvas id="likesChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-4 h-100">
+            <div class="section-title">Количество отзывов на 2GIS</div>
+            <div class="chart-container" style="height:260px;">
+                <canvas id="gisReviewsChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Table -->
+<div class="card p-4">
+    <div class="section-title"><i class="fa-solid fa-table me-2"></i>Детальная таблица сравнения</div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Колледж</th>
+                    <th>Instagram подписчики</th>
+                    <th>Кол-во постов</th>
+                    <th>Ср. лайки</th>
+                    <th>Рейтинг 2GIS</th>
+                    <th>Отзывов 2GIS</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for c in colleges %}
+            <tr {% if c.is_our_college %}class="table-primary fw-bold"{% endif %}>
+                <td>
+                    {% if c.is_our_college %}<i class="fa-solid fa-star text-warning me-1"></i>{% endif %}
+                    {{ c.name }}
+                    {% if c.is_our_college %}<span class="badge bg-primary ms-1">Наш</span>{% endif %}
+                </td>
+                <td>{{ c.instagram_followers|floatformat:0 }}</td>
+                <td>{{ c.instagram_posts }}</td>
+                <td>{{ c.instagram_avg_likes|floatformat:0 }}</td>
+                <td>
+                    <span class="text-warning fw-bold">{{ c.gis_rating }}★</span>
+                </td>
+                <td>{{ c.gis_reviews_count }}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const names = {{ names_json|safe }};
+const colors = names.map(n => n.includes('ИТК') || n.includes('Инновац') ? 'rgba(26,35,126,0.85)' : 'rgba(158,168,180,0.7)');
+
+function makeChart(id, data, label, color) {
+    new Chart(document.getElementById(id), {
+        type: 'bar',
+        data: {
+            labels: names,
+            datasets: [{ label, data, backgroundColor: colors, borderRadius: 8 }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { x: { beginAtZero: true } }
+        }
+    });
+}
+
+makeChart('followersChart', {{ followers_json|safe }}, 'Подписчики', '#1a237e');
+makeChart('likesChart', {{ avg_likes_json|safe }}, 'Ср. лайки', '#e91e8c');
+makeChart('gisReviewsChart', {{ gis_reviews_json|safe }}, 'Отзывов 2GIS', '#00897b');
+
+new Chart(document.getElementById('ratingChart'), {
+    type: 'bar',
+    data: {
+        labels: names,
+        datasets: [{
+            label: 'Рейтинг 2GIS',
+            data: {{ gis_ratings_json|safe }},
+            backgroundColor: colors,
+            borderRadius: 8
+        }]
+    },
+    options: {
+        indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { x: { min: 3, max: 5 } }
+    }
+});
+</script>
+{% endblock %}

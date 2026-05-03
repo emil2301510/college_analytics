@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+{% block page_title %}Аналитика 2GIS{% endblock %}
+
+{% block content %}
+<!-- KPI -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="icon" style="background:#fff3e0; color:#e65100; font-size:1.8rem;">⭐</div>
+            <div>
+                <div class="text-muted small">Средний рейтинг</div>
+                <div class="fw-bold fs-3 text-warning">{{ avg_rating }}</div>
+                <div class="text-muted small">из 5.0</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="icon icon-positive"><i class="fa-solid fa-check-circle"></i></div>
+            <div>
+                <div class="text-muted small">С ответом</div>
+                <div class="fw-bold fs-4 text-success">{{ replied_count }}</div>
+                <div class="text-muted small">отзывов</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="icon icon-negative"><i class="fa-solid fa-bell"></i></div>
+            <div>
+                <div class="text-muted small">Негатив без ответа</div>
+                <div class="fw-bold fs-4 text-danger">{{ not_replied_negative }}</div>
+                <div class="text-muted small">требуют реакции</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-5">
+        <div class="card p-4 h-100">
+            <div class="section-title">Распределение оценок</div>
+            <div class="chart-container" style="height:240px;">
+                <canvas id="ratingChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-7">
+        <div class="card p-4 h-100">
+            <div class="section-title">Топ тем в отзывах</div>
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead class="table-light"><tr><th>Тема</th><th>Кол-во</th><th>Доля</th></tr></thead>
+                    <tbody>
+                    {% for t in topic_stats %}
+                    <tr>
+                        <td>{{ t.topic }}</td>
+                        <td class="fw-bold">{{ t.count }}</td>
+                        <td>
+                            <div class="progress" style="height:8px;">
+                                <div class="progress-bar bg-info" style="width:{{ t.count }}%;max-width:100%;"></div>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="card p-3 mb-3">
+    <form method="get" class="row g-2 align-items-end">
+        <div class="col-auto">
+            <select name="sentiment" class="form-select form-select-sm">
+                <option value="">Все тональности</option>
+                <option value="positive" {% if sentiment_filter == 'positive' %}selected{% endif %}>✅ Позитивные</option>
+                <option value="negative" {% if sentiment_filter == 'negative' %}selected{% endif %}>❌ Негативные</option>
+            </select>
+        </div>
+        <div class="col-auto">
+            <select name="rating" class="form-select form-select-sm">
+                <option value="">Все оценки</option>
+                {% for i in "12345" %}<option value="{{ i }}">⭐ {{ i }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-primary btn-sm">Фильтровать</button>
+            <a href="{% url 'analytics:gis' %}" class="btn btn-outline-secondary btn-sm ms-1">Сбросить</a>
+        </div>
+    </form>
+</div>
+
+<!-- Reviews -->
+<div class="card p-4">
+    <div class="section-title"><i class="fa-solid fa-map-pin text-info me-2"></i>Отзывы с 2GIS</div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr><th>Автор</th><th>Текст</th><th>⭐</th><th>Тональность</th><th>Тема</th><th>Ответ</th><th>Дата</th></tr>
+            </thead>
+            <tbody>
+            {% for r in reviews %}
+            <tr>
+                <td class="fw-semibold">{{ r.author }}</td>
+                <td class="small">{{ r.text|truncatechars:80 }}</td>
+                <td><span class="text-warning fw-bold">{{ r.rating }}★</span></td>
+                <td>
+                    {% if r.sentiment == 'positive' %}<span class="badge-positive">✅</span>
+                    {% elif r.sentiment == 'negative' %}<span class="badge-negative">❌</span>
+                    {% else %}<span class="badge-neutral">😐</span>{% endif %}
+                </td>
+                <td class="text-muted small">{{ r.get_topic_display }}</td>
+                <td>{% if r.is_replied %}<span class="text-success">✔</span>{% else %}<span class="text-danger">✗</span>{% endif %}</td>
+                <td class="text-muted small">{{ r.created_at|date:"d.m.Y" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="7" class="text-center text-muted py-4">Нет данных</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+new Chart(document.getElementById('ratingChart'), {
+    type: 'bar',
+    data: {
+        labels: {{ rating_labels_json|safe }},
+        datasets: [{
+            label: 'Кол-во отзывов',
+            data: {{ rating_counts_json|safe }},
+            backgroundColor: ['#c62828','#e64a19','#f57c00','#afb42b','#2e7d32'],
+            borderRadius: 8
+        }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+});
+</script>
+{% endblock %}

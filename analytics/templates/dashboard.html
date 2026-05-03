@@ -1,0 +1,199 @@
+{% extends 'base.html' %}
+{% block page_title %}Главный дашборд{% endblock %}
+
+{% block content %}
+<!-- KPI Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="icon icon-instagram"><i class="fa-brands fa-instagram"></i></div>
+            <div>
+                <div class="text-muted small">Instagram отзывы</div>
+                <div class="fw-bold fs-4">{{ total_ig_reviews }}</div>
+                <div>
+                    <span class="badge-positive">+{{ ig_positive }} позит.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="icon icon-gis"><i class="fa-solid fa-map-location-dot"></i></div>
+            <div>
+                <div class="text-muted small">Отзывы 2GIS</div>
+                <div class="fw-bold fs-4">{{ total_gis_reviews }}</div>
+                <div class="text-warning fw-bold">⭐ {{ gis_avg_rating }}/5.0</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="icon icon-positive"><i class="fa-solid fa-thumbs-up"></i></div>
+            <div>
+                <div class="text-muted small">Позитивных (всего)</div>
+                <div class="fw-bold fs-4 text-success">{{ ig_positive|add:gis_positive }}</div>
+                <div class="text-muted small">Instagram + 2GIS</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="icon icon-negative"><i class="fa-solid fa-thumbs-down"></i></div>
+            <div>
+                <div class="text-muted small">Негативных (всего)</div>
+                <div class="fw-bold fs-4 text-danger">{{ ig_negative|add:gis_negative }}</div>
+                <div class="text-muted small">Требуют ответа</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Row 1 -->
+<div class="row g-3 mb-4">
+    <!-- Instagram Reviews Trend -->
+    <div class="col-md-6">
+        <div class="card p-4 h-100">
+            <div class="section-title"><i class="fa-brands fa-instagram text-danger me-2"></i>Instagram: Тренд отзывов 2026</div>
+            <div class="chart-container">
+                <canvas id="igTrendChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <!-- 2GIS Reviews Trend -->
+    <div class="col-md-6">
+        <div class="card p-4 h-100">
+            <div class="section-title"><i class="fa-solid fa-map-location-dot text-info me-2"></i>2GIS: Тренд отзывов 2026</div>
+            <div class="chart-container">
+                <canvas id="gisTrendChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Row 2 -->
+<div class="row g-3 mb-4">
+    <!-- Sentiment Comparison -->
+    <div class="col-md-4">
+        <div class="card p-4 h-100">
+            <div class="section-title"><i class="fa-solid fa-chart-pie me-2"></i>Тональность Instagram</div>
+            <div class="chart-container" style="height:220px;">
+                <canvas id="igSentimentChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <!-- Competitor Comparison Followers -->
+    <div class="col-md-8">
+        <div class="card p-4 h-100">
+            <div class="section-title"><i class="fa-solid fa-ranking-star me-2"></i>Сравнение с конкурентами: Подписчики Instagram</div>
+            <div class="chart-container">
+                <canvas id="comparisonChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Top Posts -->
+<div class="row g-3">
+    <div class="col-12">
+        <div class="card p-4">
+            <div class="section-title"><i class="fa-solid fa-fire me-2 text-danger"></i>Топ публикации Instagram</div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>Подпись</th>
+                            <th>Тип</th>
+                            <th>❤️ Лайки</th>
+                            <th>💬 Комментарии</th>
+                            <th>👁 Охват</th>
+                            <th>Дата</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for post in top_posts %}
+                    <tr>
+                        <td><span class="badge bg-primary rounded-pill">{{ forloop.counter }}</span></td>
+                        <td>{{ post.caption|truncatechars:60 }}</td>
+                        <td><span class="badge bg-secondary">{{ post.get_post_type_display }}</span></td>
+                        <td class="fw-bold text-danger">{{ post.likes }}</td>
+                        <td>{{ post.comments }}</td>
+                        <td>{{ post.reach }}</td>
+                        <td class="text-muted small">{{ post.published_at|date:"d.m.Y" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="7" class="text-center text-muted py-4">Нет данных</td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const igMonths = {{ ig_months_json|safe }};
+const igPos = {{ ig_pos_json|safe }};
+const igNeg = {{ ig_neg_json|safe }};
+const gisMonths = {{ gis_months_json|safe }};
+const gisPos = {{ gis_pos_json|safe }};
+const gisNeg = {{ gis_neg_json|safe }};
+const collegeNames = {{ college_names_json|safe }};
+const collegeFollowers = {{ college_followers_json|safe }};
+
+// Instagram trend
+new Chart(document.getElementById('igTrendChart'), {
+    type: 'bar',
+    data: {
+        labels: igMonths,
+        datasets: [
+            { label: '✅ Позитивные', data: igPos, backgroundColor: 'rgba(46,125,50,0.7)', borderRadius: 6 },
+            { label: '❌ Негативные', data: igNeg, backgroundColor: 'rgba(198,40,40,0.7)', borderRadius: 6 }
+        ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'top' } }, scales: { x: { stacked: false }, y: { beginAtZero: true } } }
+});
+
+// 2GIS trend
+new Chart(document.getElementById('gisTrendChart'), {
+    type: 'line',
+    data: {
+        labels: gisMonths,
+        datasets: [
+            { label: '✅ Позитивные', data: gisPos, borderColor: '#00897b', backgroundColor: 'rgba(0,137,123,0.1)', fill: true, tension: 0.4, borderWidth: 2 },
+            { label: '❌ Негативные', data: gisNeg, borderColor: '#c62828', backgroundColor: 'rgba(198,40,40,0.1)', fill: true, tension: 0.4, borderWidth: 2 }
+        ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'top' } }, scales: { y: { beginAtZero: true } } }
+});
+
+// Instagram sentiment donut
+new Chart(document.getElementById('igSentimentChart'), {
+    type: 'doughnut',
+    data: {
+        labels: ['Позитивные', 'Негативные', 'Нейтральные'],
+        datasets: [{ data: [{{ ig_positive }}, {{ ig_negative }}, {{ total_ig_reviews|add:"-"|add:ig_positive|add:"-"|add:ig_negative }}],
+            backgroundColor: ['#2e7d32', '#c62828', '#f57c00'],
+            borderWidth: 0, hoverOffset: 8 }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+});
+
+// Comparison chart
+new Chart(document.getElementById('comparisonChart'), {
+    type: 'bar',
+    data: {
+        labels: collegeNames,
+        datasets: [{
+            label: 'Подписчики Instagram',
+            data: collegeFollowers,
+            backgroundColor: collegeNames.map((n, i) => n.includes('ИТК') || n.includes('Инновац') ? 'rgba(26,35,126,0.9)' : 'rgba(120,144,156,0.6)'),
+            borderRadius: 8
+        }]
+    },
+    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true } } }
+});
+</script>
+{% endblock %}

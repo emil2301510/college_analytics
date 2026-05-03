@@ -1,0 +1,67 @@
+{
+  "instagram_posts": [
+    {"post_id": "ig001", "caption": "🎓 День открытых дверей ИТК Алматы 2026! Приглашаем всех выпускников 9-11 классов познакомиться с нашими специальностями. Запись по ссылке в профиле! #ИТКАлматы #поступление2026", "likes": 487, "comments": 63, "reach": 12400, "published_at": "2026-03-15T10:00:00+06:00", "post_type": "photo", "topic": "recruitment"},
+    {"post_id": "ig002", "caption": "🏆 Наши студенты заняли 1 место на республиканской олимпиаде по программированию! Гордимся командой! 💪 #победа #ITколледж #алматы", "likes": 612, "comments": 94, "reach": 18700, "published_at": "2026-03-22T14:30:00+06:00", "post_type": "photo", "topic": "achievement"},
+    {"post_id": "ig003", "caption": "🎬 Погружение в мир IT: наш новый учебный симулятор для студентов направления «Информационные системы». Реальный опыт — уже в колледже! #ИТКАлматы #ITобразование", "likes": 734, "comments": 112, "reach": 22100, "published_at": "2026-04-05T12:00:00+06:00", "post_type": "reel", "topic": "education"},
+    {"post_id": "ig004", "caption": "📚 Старт весеннего набора 2026! Специальности: Информационные системы, Веб-дизайн, Кибербезопасность, Сетевые технологии. Звони: +7 727 XXX-XX-XX", "likes": 398, "comments": 87, "reach": 15300, "published_at": "2026-04-10T09:00:00+06:00", "post_type": "carousel", "topic": "recruitment"},
+    {"post_id": "ig005", "caption": "🌟 Встреча с работодателями: студенты ИТК получили реальные офферы от топ-компаний Алматы! 12 студентов уже с работой 🎉 #карьера #IT #алматы", "likes": 823, "comments": 145, "reach": 28900, "published_at": "2026-04-18T16:00:00+06:00", "post_type": "reel", "topic": "achievement"},
+    {"post_id": "ig006", "caption": "💡 Новая лаборатория кибербезопасности открыта! Оборудование мирового уровня для наших студентов. Учись, как в настоящей IT-компании. #ИТКАлматы #кибербезопасность", "likes": 556, "comments": 78, "reach": 17200, "published_at": "2026-05-01T11:00:00+06:00", "post_type": "photo", "topic": "education"},
+    {"post_id": "ig007", "caption": "🎤 Выступление студентов на Almaty Tech Forum 2026! ИТК Алматы представил 3 инновационных проекта. Мы — будущее IT Казахстана! 🇰🇿", "likes": 691, "comments": 103, "reach": 20400, "published_at": "2026-05-08T15:30:00+06:00", "post_type": "video", "topic": "event"},
+    {"post_id": "ig008", "caption": "📊 Наши выпускники 2025 года: 89% трудоустроены в IT-компании в течение 3 месяцев после окончания. Это результат! #статистика #трудоустройство", "likes": 445, "comments": 67, "reach": 14100, "published_at": "2026-05-12T10:00:00+06:00", "post_type": "carousel", "topic": "achievement"}
+  ],
+  "instagram_reviews": [
+    {"author": "aibek_coder", "text": "Отличный колледж! Преподаватели знают своё дело, всегда помогают разобраться с трудными темами. После 1 курса уже работаю junior-разработчиком!", "sentiment": "positive", "likes": 45, "created_at": "2026-01-12T10:30:00+06:00", "topic": "teachers"},
+    {"author": "zarina_dev", "text": "Программа обучения реально актуальная. Изучаем Python, React, Docker — всё что нужно в реальной работе. Рекомендую!", "sentiment": "positive", "likes": 38, "created_at": "2026-01-18T14:20:00+06:00", "topic": "programs"},
+    {"author": "daniyar_student", "text": "Новые компьютерные классы просто огонь! Мощные машины, быстрый интернет. Учиться приятно.", "sentiment": "positive", "likes": 29, "created_at": "2026-01-25T09:15:00+06:00", "topic": "facilities"},
+    {"author": "madina_qa", "text": "Расписание постоянно меняется без предупреждения. Очень неудобно планировать время. Надеюсь исправят.", "sentiment": "negative", "likes": 67, "created_at": "2026-02-03T16:45:00+06:00", "topic": "management"},
+    {"author": "nurlan_tech", "text": "Победили на хакатоне Almaty! Спасибо нашим преподавателям за подготовку 🏆", "sentiment": "positive", "likes": 89, "created_at": "2026-02-10T13:00:00+06:00", "topic": "teachers"},
+    {"author": "altynay_it", "text": "Столовая небольшая, в обед очереди. Хотелось бы расширить или добавить больше времени на перерыв.", "sentiment": "negative", "likes": 34, "created_at": "2026-02-15T12:30:00+06:00", "topic": "facilities"},
+    {"author": "ruslan_cyber", "text": "Направление кибербезопасности — топ! Практических задач много, CTF-соревнования, реальные кейсы. Очень доволен выбором.", "sentiment": "positive", "likes": 56, "created_at": "2026-02-22T10:00:00+06:00", "topic": "programs"},
+    {"author": "aigerim_designer", "text": "Преподаватель по веб-дизайну — настоящий профессионал. Учит современным инструментам: Figma, Adobe XD. Рекомендую этот колледж!", "sentiment": "positive", "likes": 42, "created_at": "2026-03-05T11:30:00+06:00", "topic": "teachers"},
+    {"author": "bekzat_net", "text": "Не могу оформить справку уже 2 недели. Администрация долго отвечает на запросы. Это проблема.", "sentiment": "negative", "likes": 78, "created_at": "2026-03-12T15:00:00+06:00", "topic": "management"},
+    {"author": "kamila_code", "text": "Участвовала в международном конкурсе программистов — заняла 2 место! Всё благодаря подготовке в ИТК 🎉", "sentiment": "positive", "likes": 134, "created_at": "2026-03-18T09:45:00+06:00", "topic": "events"},
+    {"author": "arman_fullstack", "text": "Стажировка в IT-компании организована через колледж — это реально круто! Получил опыт и оффер 🔥", "sentiment": "positive", "likes": 98, "created_at": "2026-03-25T14:00:00+06:00", "topic": "programs"},
+    {"author": "diana_ux", "text": "Лаборатории хорошо оснащены, но некоторое оборудование устарело. Надеюсь на обновление.", "sentiment": "neutral", "likes": 23, "created_at": "2026-04-02T10:30:00+06:00", "topic": "facilities"},
+    {"author": "timur_backend", "text": "Отличная атмосфера в колледже! Студенты и преподаватели — одна команда. Часто устраиваем hackathon-дни.", "sentiment": "positive", "likes": 67, "created_at": "2026-04-10T16:20:00+06:00", "topic": "events"},
+    {"author": "sanzhar_ml", "text": "Ввели курс по машинному обучению — это именно то, что нужно! Современная программа, реальные проекты.", "sentiment": "positive", "likes": 112, "created_at": "2026-04-20T11:00:00+06:00", "topic": "programs"},
+    {"author": "mira_student", "text": "Транспортная доступность не очень. Хотелось бы корпоративный автобус или доплату на проезд.", "sentiment": "negative", "likes": 45, "created_at": "2026-04-28T09:00:00+06:00", "topic": "facilities"},
+    {"author": "eldar_security", "text": "Преподаватель по кибербезопасности — практикующий специалист из реальной компании. Ценнейший опыт! Спасибо ИТК!", "sentiment": "positive", "likes": 87, "created_at": "2026-05-05T14:30:00+06:00", "topic": "teachers"},
+    {"author": "asel_frontend", "text": "Событие «Встреча с работодателями» изменило мою жизнь — получила оффер в стартап. Такие мероприятия нужны чаще!", "sentiment": "positive", "likes": 76, "created_at": "2026-05-10T10:00:00+06:00", "topic": "events"},
+    {"author": "dastanbek_devops", "text": "Хочется больше практики с облачными технологиями. AWS, Azure — добавьте в программу. Спрос на рынке огромный.", "sentiment": "neutral", "likes": 54, "created_at": "2026-05-15T12:00:00+06:00", "topic": "programs"}
+  ],
+  "gis_reviews": [
+    {"author": "Алибек Д.", "text": "Поступил 2 года назад — ни разу не пожалел. Преподаватели отличные, всегда объясняют понятно. Рекомендую всем, кто хочет в IT.", "rating": 5, "sentiment": "positive", "created_at": "2026-01-08T09:30:00+06:00", "is_replied": true, "topic": "teachers"},
+    {"author": "Гульнара М.", "text": "Хорошее учебное заведение, современные кабинеты, быстрый WiFi. Сыну нравится учиться.", "rating": 5, "sentiment": "positive", "created_at": "2026-01-15T14:00:00+06:00", "is_replied": true, "topic": "facilities"},
+    {"author": "Максим Р.", "text": "Записи к администрации ждать очень долго. Документы оформляют медленно. Нужно улучшить этот процесс.", "rating": 2, "sentiment": "negative", "created_at": "2026-01-22T11:30:00+06:00", "is_replied": false, "topic": "management"},
+    {"author": "Айгерим С.", "text": "Программа обучения соответствует требованиям рынка. После 2 курса уже работаю в IT-компании part-time. Отличный колледж!", "rating": 5, "sentiment": "positive", "created_at": "2026-02-01T10:00:00+06:00", "is_replied": true, "topic": "programs"},
+    {"author": "Нурлан Б.", "text": "Столовая маловата для всех студентов. В обеденное время не хватает мест.", "rating": 3, "sentiment": "neutral", "created_at": "2026-02-10T13:00:00+06:00", "is_replied": false, "topic": "facilities"},
+    {"author": "Карина Т.", "text": "Преподаватели — настоящие профессионалы! Не просто теория, много практики. Уже знаю Python и React. Спасибо ИТК!", "rating": 5, "sentiment": "positive", "created_at": "2026-02-18T16:30:00+06:00", "is_replied": true, "topic": "teachers"},
+    {"author": "Асхат К.", "text": "Приходили на День открытых дверей — отличная организация, показали всё: лаборатории, классы. Ребёнок в восторге.", "rating": 5, "sentiment": "positive", "created_at": "2026-02-25T12:00:00+06:00", "is_replied": true, "topic": "events"},
+    {"author": "Виктория Л.", "text": "Расписание меняется слишком часто, не успеваешь планировать. Нужен более стабильный график занятий.", "rating": 2, "sentiment": "negative", "created_at": "2026-03-05T09:45:00+06:00", "is_replied": false, "topic": "management"},
+    {"author": "Бауыржан А.", "text": "Топовый колледж в Алматы! Мой сын окончил в 2025, сразу устроился в IT-компанию. Вложение в будущее!", "rating": 5, "sentiment": "positive", "created_at": "2026-03-12T15:20:00+06:00", "is_replied": true, "topic": "programs"},
+    {"author": "Елена В.", "text": "Парковка возле колледжа очень маленькая. Для родителей неудобно забирать детей после занятий.", "rating": 3, "sentiment": "neutral", "created_at": "2026-03-20T10:30:00+06:00", "is_replied": false, "topic": "facilities"},
+    {"author": "Дамир О.", "text": "Участвовали в соревнованиях по кибербезопасности — заняли 2 место в Казахстане! Хорошая подготовка в ИТК.", "rating": 5, "sentiment": "positive", "created_at": "2026-03-28T14:00:00+06:00", "is_replied": true, "topic": "events"},
+    {"author": "Жанна И.", "text": "Очень дорогое обучение за последний год. Стипендий и скидок для хороших студентов почти нет. Жаль.", "rating": 2, "sentiment": "negative", "created_at": "2026-04-05T11:00:00+06:00", "is_replied": false, "topic": "management"},
+    {"author": "Серик Н.", "text": "Новая лаборатория сетевых технологий — просто бомба! Cisco оборудование, реальные стенды. Таких нет в других колледжах.", "rating": 5, "sentiment": "positive", "created_at": "2026-04-12T09:30:00+06:00", "is_replied": true, "topic": "facilities"},
+    {"author": "Анна П.", "text": "Мероприятия для студентов очень хорошие. Хакатоны, встречи с IT-компаниями — это реальная ценность. 5 звёзд!", "rating": 5, "sentiment": "positive", "created_at": "2026-04-20T13:45:00+06:00", "is_replied": true, "topic": "events"},
+    {"author": "Тимур Х.", "text": "На некоторых предметах преподаватель просто читает слайды. Хочется больше интерактива и практики.", "rating": 3, "sentiment": "neutral", "created_at": "2026-04-28T10:00:00+06:00", "is_replied": false, "topic": "teachers"},
+    {"author": "Лаура С.", "text": "Поступила на веб-дизайн — очень довольна! Современные инструменты, реальные проекты в портфолио. Рекомендую!", "rating": 5, "sentiment": "positive", "created_at": "2026-05-05T14:00:00+06:00", "is_replied": true, "topic": "programs"},
+    {"author": "Олжас К.", "text": "Туалеты в здании нужно срочно обновить. Это базовое — нельзя игнорировать.", "rating": 2, "sentiment": "negative", "created_at": "2026-05-10T09:30:00+06:00", "is_replied": false, "topic": "facilities"},
+    {"author": "Наргиза Д.", "text": "Первый колледж в Алматы, где реально готовят к работе. Практики много, теории в меру. Спасибо!", "rating": 5, "sentiment": "positive", "created_at": "2026-05-14T11:30:00+06:00", "is_replied": true, "topic": "programs"}
+  ],
+  "competitors": [
+    {"name": "ИТК (Инновационный Технологический Колледж)", "instagram_followers": 8750, "instagram_posts": 312, "instagram_avg_likes": 245.5, "gis_rating": 4.3, "gis_reviews_count": 187, "is_our_college": true},
+    {"name": "Алматинский технологический университет (колледж)", "instagram_followers": 14200, "instagram_posts": 520, "instagram_avg_likes": 412.0, "gis_rating": 4.5, "gis_reviews_count": 342, "is_our_college": false},
+    {"name": "Политехнический колледж Алматы", "instagram_followers": 6300, "instagram_posts": 245, "instagram_avg_likes": 178.3, "gis_rating": 4.1, "gis_reviews_count": 124, "is_our_college": false},
+    {"name": "Колледж информатики и связи", "instagram_followers": 5100, "instagram_posts": 198, "instagram_avg_likes": 143.0, "gis_rating": 3.9, "gis_reviews_count": 98, "is_our_college": false},
+    {"name": "Международный колледж бизнеса и технологий", "instagram_followers": 11400, "instagram_posts": 430, "instagram_avg_likes": 356.7, "gis_rating": 4.4, "gis_reviews_count": 276, "is_our_college": false},
+    {"name": "Казахский технический колледж", "instagram_followers": 4200, "instagram_posts": 156, "instagram_avg_likes": 112.5, "gis_rating": 3.8, "gis_reviews_count": 87, "is_our_college": false}
+  ],
+  "admin_user": {
+    "username": "admin",
+    "password": "admin123",
+    "email": "admin@itk-almaty.kz",
+    "first_name": "Администратор",
+    "last_name": "ИТК"
+  }
+}

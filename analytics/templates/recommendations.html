@@ -1,0 +1,178 @@
+{% extends 'base.html' %}
+{% block page_title %}Рекомендации по улучшению{% endblock %}
+
+{% block content %}
+
+<div class="alert alert-primary rounded-3 mb-4 d-flex align-items-start gap-3">
+    <i class="fa-solid fa-robot fa-2x mt-1 text-primary"></i>
+    <div>
+        <strong>Аналитический отчёт — ИТК Алматы, 2026</strong><br>
+        <span class="text-muted small">На основе {{ gis_avg_rating }}★ рейтинга 2GIS и данных Instagram. Сформировано автоматически.</span>
+    </div>
+</div>
+
+<!-- Instagram Recommendations -->
+<div class="card p-4 mb-4 border-0 shadow-sm">
+    <div class="section-title" style="font-size:1.2rem;">
+        <i class="fa-brands fa-instagram text-danger me-2"></i>Рекомендации по Instagram
+    </div>
+
+    <div class="row g-3">
+        {% if best_post_type %}
+        <div class="col-md-6">
+            <div class="border rounded-3 p-3 h-100" style="border-left: 4px solid #e91e8c !important;">
+                <div class="fw-semibold mb-1">📈 Оптимальный формат контента</div>
+                <p class="text-muted small mb-1">Тип поста с наибольшим охватом: <strong>{{ best_post_type.post_type|upper }}</strong> (ср. {{ best_post_type.avg_likes|floatformat:0 }} лайков).</p>
+                <p class="small mb-0">✅ Увеличить долю <strong>Reels</strong> и видео-контента — они дают охват до 3× больше фото.</p>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="col-md-6">
+            <div class="border rounded-3 p-3 h-100" style="border-left: 4px solid #1a237e !important;">
+                <div class="fw-semibold mb-1">🕐 Частота публикаций</div>
+                <p class="small mb-0">Рекомендуемый минимум — <strong>4–5 постов в неделю</strong>. Добавить Stories ежедневно. Использовать контент-план с рубриками: «Студент дня», «За кулисами», «Достижения».</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="border rounded-3 p-3 h-100" style="border-left: 4px solid #00897b !important;">
+                <div class="fw-semibold mb-1">💬 Работа с негативом ({{ ig_avg_likes }} средних лайков)</div>
+                <p class="small mb-0">На каждый негативный комментарий отвечать в течение <strong>24 часов</strong>. Создать шаблоны ответов. Закрепить FAQ-Stories о поступлении, расписании, стоимости.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="border rounded-3 p-3 h-100" style="border-left: 4px solid #f57c00 !important;">
+                <div class="fw-semibold mb-1">🎯 Хештеги и геотеги</div>
+                <p class="small mb-0">Использовать геотег <strong>Алматы</strong> в каждом посте. Добавлять: #ИТКАлматы #колледжалматы #поступление2026 #ITколледж. Участвовать в трендовых челленджах.</p>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="border rounded-3 p-3" style="border-left: 4px solid #7b1fa2 !important;">
+                <div class="fw-semibold mb-1">🤝 Коллаборации и UGC</div>
+                <p class="small mb-2">Запустить UGC-кампанию: просить студентов делиться контентом с тегом колледжа (User Generated Content).</p>
+                <p class="small mb-0">Сотрудничать с местными блогерами Алматы (5K–50K подписчиков). Проводить Giveaway совместно с IT-компаниями.</p>
+            </div>
+        </div>
+    </div>
+
+    {% if ig_negative_topics %}
+    <div class="mt-3 p-3 bg-light rounded-3">
+        <div class="fw-semibold mb-2 text-danger"><i class="fa-solid fa-triangle-exclamation me-1"></i>Болевые точки в Instagram (темы негатива):</div>
+        <div class="d-flex flex-wrap gap-2">
+        {% for t in ig_negative_topics %}
+        <span class="badge bg-danger-subtle text-danger px-3 py-2">{{ t.topic }} ({{ t.count }})</span>
+        {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- 2GIS Recommendations -->
+<div class="card p-4 mb-4 border-0 shadow-sm">
+    <div class="section-title" style="font-size:1.2rem;">
+        <i class="fa-solid fa-map-location-dot text-info me-2"></i>Рекомендации по 2GIS
+    </div>
+
+    <div class="row g-3">
+        <div class="col-md-6">
+            <div class="border rounded-3 p-3 h-100" style="border-left: 4px solid #0288d1 !important;">
+                <div class="fw-semibold mb-1">⭐ Повышение рейтинга (сейчас {{ gis_avg_rating }}★)</div>
+                <p class="small mb-0">Цель — достичь <strong>4.7+★</strong>. Просить студентов и выпускников оставлять отзывы. Разместить QR-код на 2GIS в колледже и в Instagram Stories.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="border rounded-3 p-3 h-100" style="border-left: 4px solid #c62828 !important;">
+                <div class="fw-semibold mb-1">🔔 Ответ на отзывы ({{ gis_unreplied }} без ответа)</div>
+                <p class="small mb-0">Назначить ответственного за мониторинг 2GIS. SLA: <strong>48 часов</strong> на ответ. На негатив — перевод в личный диалог. Благодарить за позитив — это повышает лояльность.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="border rounded-3 p-3 h-100" style="border-left: 4px solid #2e7d32 !important;">
+                <div class="fw-semibold mb-1">📸 Наполнение профиля 2GIS</div>
+                <p class="small mb-0">Обновить фото колледжа, добавить фото кабинетов и лабораторий. Проверить актуальность расписания и контактов. Добавить видео-тур по колледжу.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="border rounded-3 p-3 h-100" style="border-left: 4px solid #f57c00 !important;">
+                <div class="fw-semibold mb-1">📣 Акции и анонсы</div>
+                <p class="small mb-0">Использовать раздел «Акции» в 2GIS для объявлений о Днях открытых дверей, скидках на поступление. Синхронизировать события с Instagram.</p>
+            </div>
+        </div>
+    </div>
+
+    {% if gis_negative_topics %}
+    <div class="mt-3 p-3 bg-light rounded-3">
+        <div class="fw-semibold mb-2 text-danger"><i class="fa-solid fa-triangle-exclamation me-1"></i>Болевые точки в 2GIS:</div>
+        <div class="d-flex flex-wrap gap-2">
+        {% for t in gis_negative_topics %}
+        <span class="badge bg-warning-subtle text-warning-emphasis px-3 py-2">{{ t.topic }} ({{ t.count }})</span>
+        {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Priority Plan -->
+<div class="card p-4 border-0 shadow-sm">
+    <div class="section-title" style="font-size:1.2rem;">
+        <i class="fa-solid fa-list-check me-2 text-success"></i>Приоритетный план действий на 2026
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead class="table-light">
+                <tr><th>#</th><th>Действие</th><th>Платформа</th><th>Срок</th><th>Приоритет</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td><td>Ответить на все неотвеченные негативные отзывы</td>
+                    <td><span class="badge bg-info text-dark">2GIS</span></td>
+                    <td>1 неделя</td>
+                    <td><span class="badge bg-danger">🔴 Высокий</span></td>
+                </tr>
+                <tr>
+                    <td>2</td><td>Разработать контент-план Instagram на 3 месяца</td>
+                    <td><span class="badge bg-danger">Instagram</span></td>
+                    <td>2 недели</td>
+                    <td><span class="badge bg-danger">🔴 Высокий</span></td>
+                </tr>
+                <tr>
+                    <td>3</td><td>Запустить Reels-серию «Студенческая жизнь ИТК»</td>
+                    <td><span class="badge bg-danger">Instagram</span></td>
+                    <td>1 месяц</td>
+                    <td><span class="badge bg-warning text-dark">🟡 Средний</span></td>
+                </tr>
+                <tr>
+                    <td>4</td><td>Обновить фото и описание профиля 2GIS</td>
+                    <td><span class="badge bg-info text-dark">2GIS</span></td>
+                    <td>1 неделя</td>
+                    <td><span class="badge bg-danger">🔴 Высокий</span></td>
+                </tr>
+                <tr>
+                    <td>5</td><td>Запустить QR-акцию «Оставь отзыв — получи скидку»</td>
+                    <td><span class="badge bg-secondary">Оба</span></td>
+                    <td>1 месяц</td>
+                    <td><span class="badge bg-warning text-dark">🟡 Средний</span></td>
+                </tr>
+                <tr>
+                    <td>6</td><td>Сотрудничество с 2–3 блогерами Алматы</td>
+                    <td><span class="badge bg-danger">Instagram</span></td>
+                    <td>2 месяца</td>
+                    <td><span class="badge bg-success">🟢 Низкий</span></td>
+                </tr>
+                <tr>
+                    <td>7</td><td>Запустить ежемесячный аналитический отчёт</td>
+                    <td><span class="badge bg-secondary">Оба</span></td>
+                    <td>Ежемесячно</td>
+                    <td><span class="badge bg-warning text-dark">🟡 Средний</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

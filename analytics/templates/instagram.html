@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+{% block page_title %}Аналитика Instagram{% endblock %}
+
+{% block content %}
+<!-- Filters -->
+<div class="card p-3 mb-4">
+    <form method="get" class="row g-2 align-items-end">
+        <div class="col-auto">
+            <label class="form-label small fw-semibold">Тональность</label>
+            <select name="sentiment" class="form-select form-select-sm">
+                <option value="">Все</option>
+                <option value="positive" {% if sentiment_filter == 'positive' %}selected{% endif %}>✅ Позитивные</option>
+                <option value="negative" {% if sentiment_filter == 'negative' %}selected{% endif %}>❌ Негативные</option>
+                <option value="neutral" {% if sentiment_filter == 'neutral' %}selected{% endif %}>😐 Нейтральные</option>
+            </select>
+        </div>
+        <div class="col-auto">
+            <label class="form-label small fw-semibold">Тема</label>
+            <select name="topic" class="form-select form-select-sm">
+                <option value="">Все темы</option>
+                <option value="teachers">Преподаватели</option>
+                <option value="programs">Программы обучения</option>
+                <option value="facilities">Инфраструктура</option>
+                <option value="management">Администрация</option>
+                <option value="events">Мероприятия</option>
+                <option value="general">Общее</option>
+            </select>
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-primary btn-sm">
+                <i class="fa-solid fa-filter me-1"></i> Фильтровать
+            </button>
+            <a href="{% url 'analytics:instagram' %}" class="btn btn-outline-secondary btn-sm ms-1">Сбросить</a>
+        </div>
+    </form>
+</div>
+
+<div class="row g-3 mb-4">
+    <!-- Topic distribution -->
+    <div class="col-md-5">
+        <div class="card p-4 h-100">
+            <div class="section-title"><i class="fa-solid fa-tags me-2"></i>Темы отзывов</div>
+            <div class="chart-container" style="height:250px;">
+                <canvas id="topicChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <!-- Post type engagement -->
+    <div class="col-md-7">
+        <div class="card p-4 h-100">
+            <div class="section-title"><i class="fa-solid fa-chart-bar me-2"></i>Вовлечённость по типу поста</div>
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead class="table-light">
+                        <tr><th>Тип</th><th>Ср. лайки</th><th>Ср. комментарии</th><th>Рейтинг</th></tr>
+                    </thead>
+                    <tbody>
+                    {% for pt in post_type_stats %}
+                    <tr>
+                        <td><span class="badge bg-primary">{{ pt.post_type|upper }}</span></td>
+                        <td class="text-danger fw-bold">❤️ {{ pt.avg_likes|floatformat:0 }}</td>
+                        <td>💬 {{ pt.avg_comments|floatformat:0 }}</td>
+                        <td>
+                            <div class="progress" style="height:8px; width:100px;">
+                                <div class="progress-bar bg-danger" style="width:{{ pt.avg_likes|default:0 }}px;max-width:100%;"></div>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Top Posts -->
+<div class="card p-4 mb-4">
+    <div class="section-title"><i class="fa-solid fa-fire text-danger me-2"></i>Популярные публикации</div>
+    <div class="row g-3">
+    {% for post in top_posts %}
+    <div class="col-md-6">
+        <div class="border rounded-3 p-3 h-100" style="border-color: #f0f0f0 !important;">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="badge bg-secondary">{{ post.get_post_type_display }}</span>
+                <span class="badge" style="background:#f3f4f6; color:#555;">{{ post.get_topic_display }}</span>
+            </div>
+            <p class="mb-2 small">{{ post.caption|truncatechars:120 }}</p>
+            <div class="d-flex gap-3 text-muted small">
+                <span class="text-danger fw-bold">❤️ {{ post.likes }}</span>
+                <span>💬 {{ post.comments }}</span>
+                <span>👁 {{ post.reach }}</span>
+                <span class="ms-auto">{{ post.published_at|date:"d.m.Y" }}</span>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    </div>
+</div>
+
+<!-- Reviews Table -->
+<div class="card p-4">
+    <div class="section-title"><i class="fa-solid fa-comments me-2"></i>Отзывы в комментариях</div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Автор</th>
+                    <th>Текст</th>
+                    <th>Тональность</th>
+                    <th>Тема</th>
+                    <th>👍</th>
+                    <th>Дата</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for r in reviews %}
+            <tr>
+                <td class="fw-semibold">@{{ r.author }}</td>
+                <td class="small">{{ r.text|truncatechars:80 }}</td>
+                <td>
+                    {% if r.sentiment == 'positive' %}<span class="badge-positive">✅ Позитив</span>
+                    {% elif r.sentiment == 'negative' %}<span class="badge-negative">❌ Негатив</span>
+                    {% else %}<span class="badge-neutral">😐 Нейтрал</span>{% endif %}
+                </td>
+                <td class="text-muted small">{{ r.get_topic_display }}</td>
+                <td>{{ r.likes }}</td>
+                <td class="text-muted small">{{ r.created_at|date:"d.m.Y" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6" class="text-center text-muted py-4">Нет данных</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const topicLabels = {{ topic_labels_json|safe }};
+const topicCounts = {{ topic_counts_json|safe }};
+
+const topicMap = {
+    'teachers': 'Преподаватели', 'programs': 'Программы',
+    'facilities': 'Инфраструктура', 'management': 'Администрация',
+    'events': 'Мероприятия', 'general': 'Общее'
+};
+const translatedLabels = topicLabels.map(l => topicMap[l] || l);
+
+new Chart(document.getElementById('topicChart'), {
+    type: 'pie',
+    data: {
+        labels: translatedLabels,
+        datasets: [{
+            data: topicCounts,
+            backgroundColor: ['#1a237e','#e91e8c','#00897b','#f57c00','#7b1fa2','#0288d1'],
+            borderWidth: 0, hoverOffset: 8
+        }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right' } } }
+});
+</script>
+{% endblock %}
